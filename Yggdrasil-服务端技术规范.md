@@ -131,7 +131,7 @@
 
 |名称|值|
 |--|--------|
-|preferredLanguage|**（可选）**用户的偏好语言，例如 `en`、`zh_CN`|
+|preferredLanguage|**（可选）** 用户的偏好语言，例如 `en`、`zh_CN`|
 
 ### 角色（Profile）
 > Mojang 当前不支持多角色，不保证多角色部分内容的正确性。
