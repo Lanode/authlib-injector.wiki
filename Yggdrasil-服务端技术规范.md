@@ -239,147 +239,7 @@ https://yggdrasil.example.com/textures/e051c27e803ba15de78a1d1e83491411dffb6d7fd
 > 安全警告：
 >  * 材质 URL 响应头中的 `Content-Type` 必须为 `image/png`。若未指定，则存在 MIME Sniffing Attack 的风险。
 
-由于 PNG 格式图像包含与显示无关的数据，因此即使是图像尺寸与内容完全相同的 PNG 文件，它们的 hash 值也可能不同。
-为此，需要使用一个仅与图像内容有关的方法来计算材质的 hash。规定这个方法如下：
- 1. 首先创建一个长度为 `(width * height * 4 + 8)` 字节的缓冲区，其中 `width` 和 `height` 为图像的长和宽
- 2. 填充该缓冲区
-     1. `0~3` 字节为 `width`，以大端序存储
-     2. `4~7` 字节为 `height`，以大端序存储
-     3. 对于每一个像素，设其坐标为 `(x, y)`，其首地址 `offset` 为 `((y + x * height) * 4 + 8)`
-         1. 第 `(offset + 0)`、`(offset + 1)`、`(offset + 2)`、`(offset + 3)` 个字节分别为该像素的 Alpha、Red、Green、Blue 分量
-	     2. 若 Alpha 分量为 `0x00`（透明），则 RGB 分量皆作为 `0x00` 处理
- 3. 计算以上缓冲区内数据的 `SHA-256`，作为材质的 hash
-
-> 目前无法确定 Mojang 所使用的 hash 算法，其输出长度（61 个 hex 字符）不属于任何已知 hash 算法。
-> 如果使用 SHA-256 作为 hash 算法，由于输出长度不同，不会与 Mojang 的 hash 算法发生冲突，因此是可行的。
-
-<details>
-<summary>Java 实现示例</summary>
-
-```java
-public static String textureHash(BufferedImage img) throws Exception {
-	MessageDigest digest = MessageDigest.getInstance("SHA-256");
-	int width = img.getWidth();
-	int height = img.getHeight();
-	byte[] buf = new byte[4096];
-
-	putInt(buf, 0, width); // 0~3: width(big-endian)
-	putInt(buf, 4, height); // 4~7: height(big-endian)
-	int pos = 8;
-	for (int x = 0; x < width; x++) {
-		for (int y = 0; y < height; y++) {
-			// pos+0: alpha
-			// pos+1: red
-			// pos+2: green
-			// pos+3: blue
-			putInt(buf, pos, img.getRGB(x, y));
-			if (buf[pos + 0] == 0) {
-				// the pixel is transparent
-				buf[pos + 1] = buf[pos + 2] = buf[pos + 3] = 0;
-			}
-			pos += 4;
-			if (pos == buf.length) {
-				// buffer is full
-				pos = 0;
-				digest.update(buf, 0, buf.length);
-			}
-		}
-	}
-	if (pos > 0) {
-		// flush
-		digest.update(buf, 0, pos);
-	}
-
-	byte[] sha256 = digest.digest();
-	return String.format("%0" + (sha256.length << 1) + "x", new BigInteger(1, sha256)); // to hex
-}
-
-// put an int into the array in big-endian
-private static void putInt(byte[] array, int offset, int x) {
-	array[offset + 0] = (byte) (x >> 24 & 0xff);
-	array[offset + 1] = (byte) (x >> 16 & 0xff);
-	array[offset + 2] = (byte) (x >> 8 & 0xff);
-	array[offset + 3] = (byte) (x >> 0 & 0xff);
-}
-```
-
-</details>
-
-<details>
-<summary>JavaScript 实现示例</summary>
-
-> 本实现使用了 [pngjs-nozlib](https://www.npmjs.com/package/pngjs-nozlib)。
-
-```javascript
-let crypto = require("crypto");
-let PNG = require("pngjs-nozlib").PNG;
-let fs = require("fs");
-
-function computeTextureHash(image) {
-	const bufSize = 8192;
-	let hash = crypto.createHash("sha256");
-	let buf = Buffer.allocUnsafe(bufSize);
-	let width = image.width;
-	let height = image.height;
-	buf.writeUInt32BE(width, 0);
-	buf.writeUInt32BE(height, 4);
-	let pos = 8;
-	for (let x = 0; x < width; x++) {
-		for (let y = 0; y < height; y++) {
-			let imgidx = (width * y + x) << 2;
-			let alpha = image.data[imgidx + 3];
-			buf.writeUInt8(alpha, pos + 0);
-			if (alpha === 0) {
-				buf.writeUInt8(0, pos + 1);
-				buf.writeUInt8(0, pos + 2);
-				buf.writeUInt8(0, pos + 3);
-			} else {
-				buf.writeUInt8(image.data[imgidx + 0], pos + 1);
-				buf.writeUInt8(image.data[imgidx + 1], pos + 2);
-				buf.writeUInt8(image.data[imgidx + 2], pos + 3);
-			}
-			pos += 4;
-			if (pos === bufSize) {
-				pos = 0;
-				hash.update(buf);
-			}
-		}
-	}
-	if (pos > 0) {
-		hash.update(buf.slice(0, pos));
-	}
-	return hash.digest("hex");
-}
-
-console.info(computeTextureHash(PNG.sync.read(fs.readFileSync("texture-hash-test.png"))));
-```
-
-</details>
-
-<details>
-<summary>测试样例</summary>
-
-> 样例输入：[texture-hash-test.png](https://raw.githubusercontent.com/wiki/yushijinhun/authlib-injector/texture-hash-test.png)
->
-> 样例输出：`47a4c518f80f94ad8737713e0325a98e1f2647f962b9a646f58cd0bbd5afe683`
->
-> 使用上述方法将图片读入到缓冲区，缓冲区中内容如下：
-> ```
-> 00 00 00 02 // 宽度：2
-> 00 00 00 03 // 高度：3
-> ff ff 00 00 // 像素 (0,0)：红
-> ff 00 00 ff // 像素 (0,1)：蓝
-> ff ff 00 ff // 像素 (0,2)：紫
-> ff 00 ff 00 // 像素 (1,0)：绿
-> 00 00 00 00 // 像素 (1,1)：透明
-> ff ff ff 00 // 像素 (1,2)：黄
-> ```
-
-</details>
-
-
-建议所有 Yggdrasil 服务端实现都应将上述算法作为材质 hash 的计算方法。
-这样可以确保即使相同的材质来自不同的 Yggdrasil 服务端，它们的 hash 也是相同的，进而避免客户端不必要的重复下载和存储。
+材质 hash 的计算方法服务端可自行选择，建议使用 SHA-256 或者更加安全的 hash 算法。作为参考，Mojang 官方的方法是计算图像文件的 SHA-256。
 
 #### 用户上传材质的安全性
 > 安全警告：
@@ -393,8 +253,7 @@ console.info(computeTextureHash(PNG.sync.read(fs.readFileSync("texture-hash-test
      * 即使是非常小的 PNG 文件也可以存储一幅足以消耗计算机所有内存的图像（即 PNG Bomb），因此切不可在检查图像大小前就将其完整读入。
  2. 检查图像是否为合法的皮肤/披风材质。
      * 皮肤的宽高为 64x32 的整数倍或 64x64 的整数倍，披风的宽高为 64x32 的整数倍或 22x17 的整数倍。宽高为 22x17 整数倍的披风并非标准尺寸的披风，服务端需要用透明像素将其宽高补足至 64x32 的整数倍。
- 3. 计算该材质的 hash（[计算方法见上](#材质-url-规范)），并将其位图数据保存。
-     * 切不可直接保存用户上传的 PNG 文件。
+ 3. 将图像文件重新保存，去除无关的元数据。
 
 > 实现提示：在 Java 中可使用 [`ImageReader.getWidth()`](https://docs.oracle.com/javase/10/docs/api/javax/imageio/ImageReader.html#getWidth(int)) 在不读入整个图像的情况下获取其尺寸。
 
