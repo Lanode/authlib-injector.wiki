@@ -1,16 +1,13 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 目录
 =================
 
-- [获取 authlib-injector](#%E8%8E%B7%E5%8F%96-authlib-injector)
-- [原版服务端、Spigot 等](#%E5%8E%9F%E7%89%88%E6%9C%8D%E5%8A%A1%E7%AB%AFspigot-%E7%AD%89)
-- [BungeeCord](#bungeecord)
-- [调用 Mojang 皮肤](#%E8%B0%83%E7%94%A8-mojang-%E7%9A%AE%E8%82%A4)
-  - [通过代理访问 Mojang](#%E9%80%9A%E8%BF%87%E4%BB%A3%E7%90%86%E8%AE%BF%E9%97%AE-mojang)
-- [兼容性](#%E5%85%BC%E5%AE%B9%E6%80%A7)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+- [目录](#目录)
+  - [获取 authlib-injector](#获取-authlib-injector)
+  - [原版服务端、Spigot 等](#原版服务端spigot-等)
+  - [BungeeCord](#bungeecord)
+  - [调用 Mojang 皮肤](#调用-mojang-皮肤)
+    - [通过代理访问 Mojang](#通过代理访问-mojang)
+  - [兼容性](#兼容性)
 
 本文主要介绍如何在 Minecraft 服务端使用 authlib-injector。
 
@@ -20,7 +17,9 @@
 
 ## 原版服务端、Spigot 等
 
-请将服务端的 `online-mode` 设置为 `true`，然后在其启动命令中添加以下 JVM 参数：
+请将服务端 `server.properties` 中的 `online-mode` 设置为 `true`。对于 1.19+ 的服务端，还需要确保 `enforce-secure-profile` 为 `false`。
+
+然后在服务端的启动命令中添加以下 JVM 参数（添加的参数位于 `-jar` **之前**）：
 
 ```
 -javaagent:{path/to/authlib-injector.jar}={https://your-yggdrasil-api-root.com}

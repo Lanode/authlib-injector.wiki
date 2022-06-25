@@ -1,16 +1,13 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 目录
 =================
 
-- [手动下载](#%E6%89%8B%E5%8A%A8%E4%B8%8B%E8%BD%BD)
-- [下载 API](#%E4%B8%8B%E8%BD%BD-api)
-  - [获取版本列表](#%E8%8E%B7%E5%8F%96%E7%89%88%E6%9C%AC%E5%88%97%E8%A1%A8)
-  - [获取特定版本](#%E8%8E%B7%E5%8F%96%E7%89%B9%E5%AE%9A%E7%89%88%E6%9C%AC)
-  - [获取最新版本](#%E8%8E%B7%E5%8F%96%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)
-  - [BMCLAPI 镜像](#bmclapi-%E9%95%9C%E5%83%8F)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+- [目录](#目录)
+- [手动下载](#手动下载)
+- [下载 API](#下载-api)
+	- [获取版本列表](#获取版本列表)
+	- [获取特定版本](#获取特定版本)
+	- [获取最新版本](#获取最新版本)
+	- [BMCLAPI 镜像](#bmclapi-镜像)
 
 # 手动下载
 authlib-injector 的最新版本可以直接从 [authlib-injector.yushi.moe](https://authlib-injector.yushi.moe/) 下载。
