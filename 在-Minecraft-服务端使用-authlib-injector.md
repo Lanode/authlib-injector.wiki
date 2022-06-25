@@ -1,16 +1,3 @@
-目录
-=================
-
-- [目录](#目录)
-  - [获取 authlib-injector](#获取-authlib-injector)
-  - [原版服务端、Spigot 等](#原版服务端spigot-等)
-  - [BungeeCord](#bungeecord)
-  - [调用 Mojang 皮肤](#调用-mojang-皮肤)
-    - [通过代理访问 Mojang](#通过代理访问-mojang)
-  - [兼容性](#兼容性)
-
-本文主要介绍如何在 Minecraft 服务端使用 authlib-injector。
-
 ## 获取 authlib-injector
 
 首先你需要从[此处](https://authlib-injector.yushi.moe/)下载最新版本的 authlib-injector。

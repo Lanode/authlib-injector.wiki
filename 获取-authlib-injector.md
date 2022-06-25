@@ -1,14 +1,3 @@
-目录
-=================
-
-- [目录](#目录)
-- [手动下载](#手动下载)
-- [下载 API](#下载-api)
-	- [获取版本列表](#获取版本列表)
-	- [获取特定版本](#获取特定版本)
-	- [获取最新版本](#获取最新版本)
-	- [BMCLAPI 镜像](#bmclapi-镜像)
-
 # 手动下载
 authlib-injector 的最新版本可以直接从 [authlib-injector.yushi.moe](https://authlib-injector.yushi.moe/) 下载。
 
