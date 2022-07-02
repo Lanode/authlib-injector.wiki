@@ -600,6 +600,7 @@ Minecraft 仅会从白名单中的域名下载材质。如果材质 URL 的域�
 |feature.no\_mojang\_namespace|_(advanced)_ 布尔值，是否禁用 authlib-injector 的 Mojang 命名空间（@mojang 后缀）功能，默认为 false。<br>详情见 [README § 参数] 中的 `-Dauthlibinjector.mojangNamespace` 选项。|
 |feature.enable\_mojang\_anti\_features|_(advanced)_ 布尔值，是否开启 Minecraft 的 anti-features，默认为 false。<br>详情见 [README § 参数] 中的 `-Dauthlibinjector.mojangAntiFeatures` 选项。|
 |feature.enable\_profile\_key|_(advanced)_ 布尔值，指示验证服务器是否支持 Minecraft 的消息签名密钥对功能（即多人游戏中聊天消息的数字签名），默认为 false。<br>开启后，Minecraft 将通过 `POST /minecraftservices/player/certificates` 这一 API 获取验证服务器颁发的密钥对。当未指定或为 false 时，Minecraft 将不会在聊天消息中包含数字签名。<br>详情见 [README § 参数] 中的 `-Dauthlibinjector.profileKey` 选项。|
+|feature.username_check|_(advanced)_ 布尔值，指示 authlib-injector 是否启用用户名验证功能，默认为 false。<br>开启后用户名中带有特殊字符的玩家将无法加入服务器，详情见 [README § 参数] 中的 `-Dauthlibinjector.usernameCheck` 选项。|
 
 [README § 参数]: https://github.com/yushijinhun/authlib-injector#参数
 [#124]: https://github.com/yushijinhun/authlib-injector/pull/124
