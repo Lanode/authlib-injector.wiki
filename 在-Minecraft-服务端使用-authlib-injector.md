@@ -3,8 +3,9 @@
 首先你需要从[此处](https://authlib-injector.yushi.moe/)下载最新版本的 authlib-injector。
 
 ## 原版服务端、Spigot 等
+> 自 authlib-injector v1.2.0 以后，需要设置 `enforce-secure-profile` 为 `true`，这一点与先前版本不同！
 
-请将服务端 `server.properties` 中的 `online-mode` 设置为 `true`。对于 1.19+ 的服务端，还需要确保 `enforce-secure-profile` 为 `false`。
+请将服务端 `server.properties` 中的 `online-mode` 设置为 `true`。对于 1.19+ 的服务端，还需要**设置`enforce-secure-profile` 为 `true`**。
 
 然后在服务端的启动命令中添加以下 JVM 参数（添加的参数位于 `-jar` **之前**）：
 
