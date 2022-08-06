@@ -2,8 +2,10 @@
 
 首先你需要从[此处](https://authlib-injector.yushi.moe/)下载最新版本的 authlib-injector。
 
-## 原版服务端、Spigot 等
+## 原版服务端 / Spigot / Paper / ...
 > 自 authlib-injector v1.2.0 以后，需要设置 `enforce-secure-profile` 为 `true`，这一点与先前版本不同！
+>
+> 如果您在 MC 1.19+ 上遇到聊天消息签名相关的问题，请阅读： :point_right: [authlib-injector v1.2.0 升级常见问题解答 FAQ #174](https://github.com/yushijinhun/authlib-injector/discussions/174) :point_left:
 
 请将服务端 `server.properties` 中的 `online-mode` 设置为 `true`。对于 1.19+ 的服务端，还需要**设置`enforce-secure-profile` 为 `true`**。
 
@@ -34,8 +36,8 @@ java -jar minecraft_server.1.12.2.jar nogui
 java -javaagent:authlib-injector.jar=https://example.yggdrasil.yushi.moe -jar minecraft_server.1.12.2.jar nogui
 ```
 
-## BungeeCord
-如果使用 BungeeCord，那么在所有服务端上都需要加载 authlib-injector（[方法见上](#原版服务端spigot-等)），但应只有 BungeeCord 打开 `online-mode`，后端 MC 服务端应关闭 `online-mode`。
+## BungeeCord / Velocity
+如果使用 BungeeCord 或 Velocity，那么在所有服务端**以及 BungeeCord / Velocity** 上都需要加载 authlib-injector（方法见上），同时开启 `enforce-secure-chat`。但应只有 BungeeCord / Velocity 打开 `online-mode`，后端 MC 服务端应关闭 `online-mode`。
 
 ## 调用 Mojang 皮肤
 加载 authlib-injector 后，所有皮肤默认都是从指定的验证服务器处获取的。例如：
