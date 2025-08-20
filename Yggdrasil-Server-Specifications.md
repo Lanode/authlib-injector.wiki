@@ -393,7 +393,7 @@ If successful, the server returns HTTP status `204 No Content`.
 **Security Note:** This API can also be used to verify passwords and should be rate-limited like the authenticate API.  
 
 ## Session APIs  
-![Minecraft Server Join Flow](https://raw.githubusercontent.com/wiki/yushijinhun/authlib-injector/mc入服原理.svg?sanitize=true)  
+![Minecraft Server Join Flow](https://raw.githubusercontent.com/wiki/Lanode/authlib-injector/minecraft-server-join-flow.svg?sanitize=true)  
 
 > Diagram created with ProcessOn, exported as SVG. [Original](https://www.processon.com/view/link/5a7fbbbae4b0812a0f102187)  
 
